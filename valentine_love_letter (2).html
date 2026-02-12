@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Samikshaa!!! ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ea669d 0%, #a44c65 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 15s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .main-container {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1;
+        }
+
+        /* Envelope Container */
+        .envelope-wrapper {
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .envelope-container {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .envelope-container:hover:not(.opened) {
+            transform: scale(1.05);
+        }
+
+        /* Envelope Parts */
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .envelope-front {
+            position: absolute;
+            width: 100%;
+            height: 60%;
+            bottom: 0;
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            border-radius: 0 0 10px 10px;
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 3;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+            clip-path: polygon(0 0, 50% 60%, 100% 0);
+            transform-origin: top;
+            transition: transform 0.6s ease;
+            z-index: 4;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .envelope-container.opened .envelope-flap {
+            transform: rotateX(-180deg);
+        }
+
+        .envelope-container.opened .envelope-front {
+            transform: translateY(20px);
+        }
+
+        /* Heart Seal */
+        .heart-seal {
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            z-index: 5;
+            animation: heartbeat 2s infinite;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            10%, 30% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            20%, 40% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* Click Instruction */
+        .click-instruction {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            animation: bounce 2s infinite;
+            white-space: nowrap;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        .envelope-container.opened .click-instruction {
+            display: none;
+        }
+
+        /* Letter Content */
+        .letter-content {
+            position: absolute;
+            width: 380px;
+            max-height: 80vh;
+            background: #fff;
+            color: #333;
+            padding: 0;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            transform: translateY(100px) scale(0.8);
+            opacity: 0;
+            transition: all 0.6s ease 0.3s;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .envelope-container.opened .letter-content {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Letter Pages */
+        .letter-pages {
+            position: relative;
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .letter-pages::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .letter-pages::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .letter-pages::-webkit-scrollbar-thumb {
+            background: #f5576c;
+            border-radius: 10px;
+        }
+
+        .letter-pages::-webkit-scrollbar-thumb:hover {
+            background: #f093fb;
+        }
+
+        .letter-page {
+            min-height: auto;
+            padding: 40px 30px;
+            background: #fff;
+            position: relative;
+        }
+
+        .letter-page:not(:last-child) {
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #ddd;
+            padding-bottom: 40px;
+        }
+
+        /* Letter Header */
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f5576c;
+        }
+
+        .letter-header h2 {
+            color: #f5576c;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        .letter-date {
+            color: #666;
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        /* Letter Text */
+        .letter-text {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: justify;
+            color: #444;
+        }
+
+        .letter-text p {
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 1.5rem;
+            margin-top: 30px;
+            color: #f5576c;
+            font-family: 'Brush Script MT', cursive;
+        }
+
+        /* Photo Section */
+        .letter-photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .letter-photo {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .letter-photo:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .letter-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .letter-photo.placeholder {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .letter-photo:hover .photo-caption {
+            transform: translateY(0);
+        }
+
+        /* Upload Button in Letter */
+        .upload-photos-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.3);
+        }
+
+        .upload-photos-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.5);
+        }
+
+        #photoInput {
+            display: none;
+        }
+
+        /* Page Navigation */
+        .page-nav {
+            text-align: center;
+            padding: 15px 20px;
+            background: #f9f9f9;
+            border-top: 2px solid #ddd;
+            flex-shrink: 0;
+            position: sticky;
+            bottom: 0;
+        }
+
+        .page-nav button {
+            margin: 0 10px;
+            padding: 10px 20px;
+            background: #f5576c;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .page-nav button:hover:not(:disabled) {
+            background: #f093fb;
+            transform: translateY(-2px);
+        }
+
+        .page-nav button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            opacity: 0.6;
+        }
+
+        .page-indicator {
+            display: inline-block;
+            margin: 0 10px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Modal for full-size photos */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            font-size: 3rem;
+            color: white;
+            cursor: pointer;
+            z-index: 1001;
+            transition: transform 0.3s ease;
+        }
+
+        .modal-close:hover {
+            transform: scale(1.2);
+        }
+
+        /* Decorative Elements */
+        .decorative-corner {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            opacity: 0.1;
+        }
+
+        .decorative-corner.top-left {
+            top: 10px;
+            left: 10px;
+            border-top: 3px solid #f5576c;
+            border-left: 3px solid #f5576c;
+        }
+
+        .decorative-corner.bottom-right {
+            bottom: 10px;
+            right: 10px;
+            border-bottom: 3px solid #f5576c;
+            border-right: 3px solid #f5576c;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .envelope-container {
+                width: 300px;
+                height: 225px;
+            }
+
+            .letter-content {
+                width: 95vw;
+                max-width: 400px;
+                max-height: 85vh;
+            }
+
+            .letter-page {
+                padding: 30px 20px;
+                min-height: auto;
+            }
+
+            .letter-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .letter-text {
+                font-size: 1rem;
+            }
+
+            .click-instruction {
+                font-size: 1rem;
+            }
+
+            .letter-photos {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 10px;
+            }
+
+            .page-nav {
+                padding: 12px 15px;
+            }
+
+            .page-nav button {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+                margin: 0 5px;
+            }
+
+            .page-indicator {
+                font-size: 0.85rem;
+                display: block;
+                margin: 10px 0 0 0;
+            }
+        }
+
+        /* Confetti Animation */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f5576c;
+            position: absolute;
+            animation: confetti-fall 3s linear;
+            z-index: 999;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="envelope-wrapper">
+            <!-- Envelope -->
+            <div class="envelope-container" id="envelope">
+                <div class="envelope">
+                    <div class="envelope-back"></div>
+                    <div class="envelope-flap"></div>
+                    <div class="heart-seal">💌</div>
+                    <div class="envelope-front"></div>
+                </div>
+                <div class="click-instruction">Click to open your love letter! 💕</div>
+
+                <!-- Letter Content -->
+                <div class="letter-content" id="letterContent">
+                    <div class="letter-pages" id="letterPages">
+                        
+                        <!-- Page 1: Love Letter -->
+                        <div class="letter-page">
+                            <div class="decorative-corner top-left"></div>
+                            <div class="decorative-corner bottom-right"></div>
+                            
+                            <div class="letter-header">
+                                <h2>For Samiksha</h2>
+                                <div class="letter-date">Valentine's Day 2026</div>
+                            </div>
+
+                            <div class="letter-text">
+                                <p>BabyGirl,</p>
+                                
+                                <p>I’ve been thinking about what I wanted to write to you today, and honestly, it just comes down to this — I’m really glad you’re in my life.</p> <p>These past two months have been special in ways I didn’t expect. Getting to know you, spending time with you, talking about random things, laughing, and just being ourselves together has been something I’ve genuinely enjoyed.</p> <p>You make my days lighter. You make ordinary moments feel better. I love how thoughtful you are, how you care, and how easy it feels to be around you. There’s something comforting about you that I can’t quite explain, but I really appreciate it.</p> <p>I don’t want to overcomplicate things — I just want you to know that I care about you a lot, and I’m happy we chose each other. I’m excited to keep building this, step by step, and see where our story goes.</p> <p>Thank you for being you, and for sharing these months with me.</p> <p>Happy Valentine’s Day, Samiksha. ❤️</p>
+                            </div>
+
+                            <div class="signature">
+                                Yours,<br>
+                                Badtameezzz ❤️
+                            </div>
+                        </div>
+
+                        <!-- Page 2: Photos -->
+                        <div class="letter-page">
+                            <div class="decorative-corner top-left"></div>
+                            <div class="decorative-corner bottom-right"></div>
+                            
+                            <div class="letter-header">
+                                <h2>Best Gallery in World hehehehe!!!!! 💕</h2>
+                            </div>
+
+                            <div class="letter-text">
+                                <p style="text-align: center;">Here are the moments that make my heart smile – beautiful photos of you and the memories we've created together until now...</p>
+                            </div>
+
+                            <div class="letter-photos" id="photoGrid">
+                                
+                                <div class="letter-photo placeholder" onclick="document.getElementById('photoInput').click()">
+                                    <div>📷<br><span style="font-size: 0.8rem;">Add Photos</span></div>
+                                </div>
+                            </div>
+
+                            <button class="upload-photos-btn" onclick="document.getElementById('photoInput').click()">
+                                📸 Add Photos
+                            </button>
+                            <input type="file" id="photoInput" accept="image/*" multiple onchange="handlePhotoUpload(event)">
+
+                            <div class="letter-text" style="margin-top: 30px; text-align: center;">
+                                <p><em>"Every picture tells of laughter, and the beautiful adventures wwe had or we will in future."</em></p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Navigation -->
+                    <div class="page-nav">
+                        <button id="prevBtn" onclick="previousPage()" disabled>← Previous</button>
+                        <span class="page-indicator" id="pageIndicator">Page 1 of 2</span>
+                        <button id="nextBtn" onclick="nextPage()">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Photos -->
+    <div class="modal" id="photoModal">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImg">
+    </div>
+
+    <script>
+        let currentPage = 0;
+        const totalPages = 2;
+        let uploadedPhotos = [];
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            document.getElementById('heartsContainer').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 15000);
+        }
+
+        setInterval(createHeart, 800);
+
+        // Create confetti
+        function createConfetti() {
+            const colors = ['#f5576c', '#f093fb', '#fee140', '#fa709a'];
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.top = '-10px';
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // Open envelope
+        document.getElementById('envelope').addEventListener('click', function() {
+            if (!this.classList.contains('opened')) {
+                this.classList.add('opened');
+                createConfetti();
+                
+                // Extra hearts when opened
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => createHeart(), i * 100);
+                }
+            }
+        });
+
+        // Page Navigation
+        function updatePageNavigation() {
+            const pages = document.querySelectorAll('.letter-page');
+            const letterPages = document.getElementById('letterPages');
+            
+            pages.forEach((page, index) => {
+                page.style.display = index === currentPage ? 'block' : 'none';
+            });
+
+            // Scroll to top of the visible page
+            letterPages.scrollTop = 0;
+
+            document.getElementById('prevBtn').disabled = currentPage === 0;
+            document.getElementById('nextBtn').disabled = currentPage === totalPages - 1;
+            document.getElementById('pageIndicator').textContent = `Page ${currentPage + 1} of ${totalPages}`;
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages - 1) {
+                currentPage++;
+                updatePageNavigation();
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 0) {
+                currentPage--;
+                updatePageNavigation();
+            }
+        }
+
+        // Initialize pages
+        updatePageNavigation();
+
+        // Handle photo uploads
+        function handlePhotoUpload(event) {
+            const files = event.target.files;
+            const photoGrid = document.getElementById('photoGrid');
+            
+            // Remove placeholder if this is first upload
+            if (uploadedPhotos.length === 0) {
+                const placeholder = photoGrid.querySelector('.placeholder');
+                if (placeholder) {
+                    placeholder.remove();
+                }
+            }
+            
+            Array.from(files).forEach((file, index) => {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    uploadedPhotos.push(e.target.result);
+                    
+                    const photoDiv = document.createElement('div');
+                    photoDiv.className = 'letter-photo';
+                    photoDiv.innerHTML = `
+                        <img src="${e.target.result}" alt="${uploadedPhotos.length}">
+                        <div class="photo-caption">${uploadedPhotos.length}</div>
+                    `;
+                    
+                    photoDiv.addEventListener('click', function() {
+                        document.getElementById('modalImg').src = e.target.result;
+                        document.getElementById('photoModal').classList.add('active');
+                    });
+                    
+                    photoGrid.appendChild(photoDiv);
+                };
+                
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('photoModal').classList.remove('active');
+        }
+
+        // Close modal on background click
+        document.getElementById('photoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('envelope').classList.contains('opened')) {
+                if (e.key === 'ArrowRight') nextPage();
+                if (e.key === 'ArrowLeft') previousPage();
+                if (e.key === 'Escape') closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
